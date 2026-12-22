@@ -36,5 +36,8 @@ app.post('/api/reset', run(() => { store.reset(); return 'Demo data reset'; }));
 export default app;
 if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 3001;
-  app.listen(PORT, () => console.log(`CampusVault API on http://localhost:${PORT}`));
+
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`CampusVault API running on port ${PORT}`);
+  });
 }
